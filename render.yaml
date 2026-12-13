@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: shakthi-bond-management
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: shakthi-bond-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: APP_PASSWORD
+        sync: false
+
+databases:
+  - name: shakthi-bond-db
+    plan: free
+    databaseName: shakthi_bond
+    user: shakthi_bond_user
